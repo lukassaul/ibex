@@ -1,0 +1,4 @@
+data/
+*.zip
+*.part
+__pycache__/
