@@ -7,6 +7,7 @@ holds code and highlights.
 ## Getting data (public, no account needed)
 
 ```bash
+bash scripts/get_early_lo.sh                                   # 2009-2010 Lo raw data -> data/raw/
 python3 scripts/ibex_fetch.py raw-list > raw_contents.txt   # index of the 32 GB raw release, no full download
 python3 scripts/ibex_fetch.py raw-get --lo --years 2009A --dry-run    # Lo + ancillary for one half-year
 python3 scripts/ibex_fetch.py mirror release17 --dest data    # IBEX-Lo full-cycle maps
