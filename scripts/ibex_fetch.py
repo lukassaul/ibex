@@ -5,7 +5,7 @@ ibex_fetch.py - pull IBEX public data from NASA SPDF (no account needed).
 Commands
 --------
   # 1. Raw data release (yrs 1-11, one 32 GB zip). List its contents WITHOUT
-  #    downloading it (uses HTTP range requests; needs `pip install remotezip`):
+  #    downloading it (HTTP range requests, standard library only):
   python3 ibex_fetch.py raw-list > raw_contents.txt
 
   # 2. Extract only the members you want (glob patterns, matched on full path):
@@ -23,24 +23,65 @@ Data stays local; keep data/ out of git (see .gitignore).
 import argparse
 import fnmatch
 import html.parser
+import io
 import os
 import re
 import subprocess
 import sys
 import urllib.parse
 import urllib.request
+import zipfile
 
 BASE = "https://spdf.gsfc.nasa.gov/pub/data/ibex/"
 RAW_ZIP = BASE + "raw_data_releases/ibex_raw-data-release_20220519-yr01-11_v01.zip"
 
 
 # ---------------------------------------------------------------- raw zip
+class _HTTPRangeFile(io.RawIOBase):
+    """Seekable read-only file over HTTP Range requests, so the stdlib zipfile
+    module can read the zip index and individual members without downloading
+    the whole archive."""
+
+    def __init__(self, url):
+        self.url, self.pos = url, 0
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=60) as r:
+            self.size = int(r.headers["Content-Length"])
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, off, whence=0):
+        self.pos = {0: off, 1: self.pos + off, 2: self.size + off}[whence]
+        return self.pos
+
+    def readinto(self, b):
+        if self.pos >= self.size or len(b) == 0:
+            return 0
+        end = min(self.pos + len(b), self.size) - 1
+        req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{end}"})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+        b[:len(data)] = data
+        self.pos += len(data)
+        return len(data)
+
+
 def _remote():
-    try:
-        from remotezip import RemoteZip
-    except ImportError:
-        sys.exit("needs: python3 -m pip install remotezip   (or use `raw-full` to get the whole zip)")
-    return RemoteZip(RAW_ZIP)
+    raw = io.BufferedReader(_HTTPRangeFile(RAW_ZIP), buffer_size=4 * 1024 * 1024)
+    return zipfile.ZipFile(raw)
 
 
 def _orbit_ok(name, lo, hi):
