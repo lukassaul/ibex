@@ -22,9 +22,11 @@ def read_lohb(path):
     t, ty, c, ph = map(np.asarray, (t, ty, c, ph))
     ra, dec = np.asarray(ra), np.asarray(dec)
     out = {}
+    nH, nO = (ty == 0x81).sum() // 60, (ty == 0x82).sum() // 60
+    nmin = min(nH, nO)   # keep H and O aligned on the same blocks
     for name, code in (("H", 0x81), ("O", 0x82)):
         m = ty == code
-        n = m.sum() // 60
+        n = nmin
         out[name] = c[m][: n * 60].reshape(n, 60)
         out[name + "_ra"] = ra[m][: n * 60].reshape(n, 60)
         out[name + "_dec"] = dec[m][: n * 60].reshape(n, 60)
