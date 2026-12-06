@@ -9,7 +9,10 @@ Commands
   python3 ibex_fetch.py raw-list > raw_contents.txt
 
   # 2. Extract only the members you want (glob patterns, matched on full path):
-  python3 ibex_fetch.py raw-get --include '*lode*' '*lohb*' --orbits 11-60 --dest data/raw
+  #    Layout: Raw_Data_Release_1/<YYYY[A|B]>/<o0NNN[a|b]>/<o0NNN[a|b]>.<kind>
+  #    kinds: lode-1..8, lohb-1..8, hide-*, hihb-*, attdba/attd2a, ibex_state_GSE, star-spin-nep
+  python3 ibex_fetch.py raw-get --lo --years 2009A --dry-run
+  python3 ibex_fetch.py raw-get --lo --years 2009A 2009B --dest data/raw
 
   # 3. Or just download the whole 32 GB zip (resumable, uses curl):
   python3 ibex_fetch.py raw-full --dest data/raw
@@ -33,6 +36,9 @@ import urllib.request
 import zipfile
 
 BASE = "https://spdf.gsfc.nasa.gov/pub/data/ibex/"
+# Lo events + histograms + what's needed to put them on the sky / in context
+LO_SET = ["*.lode-*", "*.lohb-*", "*.ibex_state_GSE.txt", "*.attdba", "*.attd2a",
+          "*.star-spin-nep.txt", "*/README.pdf", "*/inertial_pointing"]
 RAW_ZIP = BASE + "raw_data_releases/ibex_raw-data-release_20220519-yr01-11_v01.zip"
 
 
@@ -104,12 +110,19 @@ def raw_get(args):
     if args.orbits:
         lo, hi = (int(x) for x in args.orbits.split("-"))
     with _remote() as z:
+        include = list(args.include or [])
+        if args.lo:
+            include += LO_SET
+        years = set(args.years or [])
         members = [i for i in z.infolist()
                    if not i.is_dir()
-                   and (not args.include or any(fnmatch.fnmatch(i.filename, p) for p in args.include))
+                   and (not include or any(fnmatch.fnmatch(i.filename, p) for p in include))
+                   and (not years or len(i.filename.split("/")) < 4 or i.filename.split("/")[1] in years)
                    and _orbit_ok(i.filename, lo, hi)]
         total = sum(i.file_size for i in members)
-        print(f"{len(members)} files, {total/1e9:.2f} GB uncompressed", file=sys.stderr)
+        comp = sum(i.compress_size for i in members)
+        print(f"{len(members)} files, {comp/1e9:.2f} GB to download, "
+              f"{total/1e9:.2f} GB on disk", file=sys.stderr)
         if args.dry_run:
             for i in members:
                 print(i.filename)
@@ -174,6 +187,8 @@ def main():
 
     g = sp.add_parser("raw-get")
     g.add_argument("--include", nargs="*", help="glob patterns on member path, e.g. '*lode*'")
+    g.add_argument("--lo", action="store_true", help="IBEX-Lo files + state/attitude/star sensor")
+    g.add_argument("--years", nargs="*", help="half-year folders, e.g. 2009A 2009B")
     g.add_argument("--orbits", help="orbit range, e.g. 11-60 (filename heuristic)")
     g.add_argument("--dest", default="data/raw")
     g.add_argument("--dry-run", action="store_true")
