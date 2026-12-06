@@ -14,3 +14,16 @@ python3 scripts/ibex_fetch.py mirror release17 --dest data    # IBEX-Lo full-cyc
 ```
 
 Source: NASA SPDF, https://spdf.gsfc.nasa.gov/pub/data/ibex/
+
+## Workflow
+
+Raw data stays on your machine; reduce it locally and share the small summaries.
+
+```bash
+bash scripts/get_early_lo.sh                         # download 2009-2010 Lo raw files
+python3 scripts/reduce_lo.py 2009A 2009B             # -> data/reduced/lo_<half>.npz (~tens of MB each)
+python3 scripts/find_events.py data/reduced/lo_*.npz > events.csv
+```
+
+`find_events.py` flags blocks where the 60-deg monitor rate jumps and the
+golden-triple fraction rises (particle-like rather than noise-like).
