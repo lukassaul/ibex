@@ -48,3 +48,11 @@ Same event criteria. Particle-like upstream events per 100 h upstream: 1.2-1.3 (
 arcs run in nominal mode. July 2012 change: quiet monitor rate drops ~25%, quiet golden
 fraction rises 0.12 -> 0.15. Quiet H golden fraction declines steadily 0.53 -> 0.34; H during
 particle-like events stays 0.67-0.77. See mission_2009_2019.png.
+
+## Directions and durations of upstream particle-like events (R > 25 RE, 828 with directions)
+- Duration: median 1.8 h (~450 spins, ~28 energy cycles); p90 16 h; max 55 h. (30 min minimum is a selection cut.)
+- Directions sit ~90 deg from the Sun (scan circle), mostly within +-30 deg of the ecliptic, split
+  between the two ecliptic points of the scan circle (sectors 1 and 4).
+- Peak sector is the one pointing closest to Earth in 63% of events (chance 17%); within one sector
+  in 92%. Typical angle from Earth 20-60 deg: Lo is looking past Earth at the near-Earth region
+  (bow shock / magnetosheath / foreshock), not at Earth itself. Moon within 10 deg: 13 events.
