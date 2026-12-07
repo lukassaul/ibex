@@ -174,3 +174,16 @@ Reading: steps 1-2 include a broader component offset to lower longitude, plausi
 minimum); steps 3-4 are dominated by He sputtering products.
 O: steps 1-3 track H (sputtered O); steps 5-7 show a weaker, narrower peak (lon width 6-7 deg, centres 217-229 +- 2-5)
 consistent with direct interstellar O.
+
+## Interstellar H through the cycle ("return of the son of interstellar H"), work in progress
+CAUTION: reduce_lo.py scrambles 6-deg histogram bins for special-mode arcs (interleaved rows); nominal arcs are fine.
+Special modes dominate the 2016-2019 interstellar seasons, so for those we use direct events (own RA/Dec).
+Measure: per arc, H counts at the flow peak in steps 1 and 2 (exposure cancels: equal dwell); the step-1/step-2 ratio
+rises steeply late in the season (Earth longitude ~165-178 deg) when interstellar H is present. Ratio relative to the
+season's baseline (Earth lon 100-150):
+- histograms: 2009 1.97+-0.27 (lon 174); 2010 5.22+-0.25 (175); 2011 1.95+-0.07 (168), 4.24+-0.23 (176);
+  2013 1.04+-0.05 (172), 1.44+-0.16 (176); 2014 1.04+-0.05 (170), 1.22+-0.14 (174); 2015 0.97+-0.10 (170), 1.02+-0.14 (174)
+- direct events: 2009 2.93+-0.07 (174); 2010 4.27+-0.14 (173); 2016 1.27+-0.06 (172)
+The two methods differ in scale (different peak selection), so cross-method comparisons are only indicative.
+2016 sits above 2013-2015 at similar longitude (tentative early return). Needed: direct-event results for 2013-2015
+(same method) and 2017-2019.
