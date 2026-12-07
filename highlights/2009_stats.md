@@ -84,3 +84,18 @@ B) Oct-Dec most years (o0054/55, o0191b, o0269b, o0307b, o0348b, o0384b-o0387b, 
 Caution: the abrupt, step-like onsets suggest IBEX itself crossing into/out of a boundary region (magnetosheath /
 tail flank / boundary layer), i.e. a LOCAL environment, not remote ENAs. R > 25 RE does not guarantee IBEX is in
 the solar wind on the flanks. Needed: magnetopause + bow shock model to classify IBEX's own location.
+
+## With OMNI (5-min, 2008-2019): IBEX location per block (Shue 1998 magnetopause; Slavin & Holzer bow
+## shock scaled to OMNI nose distance; 4 deg aberration)
+Time: solar wind 55%, magnetosheath 21%, magnetosphere 24%.
+Share of blocks inside particle-like (P) events: magnetosheath 38%, magnetosphere 9%, solar wind 2.4%.
+P events by majority location: sheath 785, magnetosphere 164, solar wind 206. Noise-like (N) events
+are mostly inside the magnetosphere (1284 of 2158).
+=> Most "particle-like events" are IBEX inside the magnetosheath (local plasma), not remote ENAs.
+Solar-wind P events (188 with >= 80% of blocks in SW; orbit 11 is one, at GSE (34, 26, 0)):
+- Near the model shock (< 3 RE outside) P probability 10.8%: likely shock crossings/model error.
+- More than 10 RE upstream: steady floor of 1.7-1.9% of blocks. About half the SW events are here.
+- NOT tied to foreshock connection: connected-to-shock blocks 2.2% vs unconnected 2.7%.
+- Prefer quasi-perpendicular IMF: P probability rises from 1.0% (cone < 20 deg) to 3.2% (cone > 60 deg).
+- Orbit 11: OMNI gap during state S1; IMF By ~ +8 nT, cone 60-90 deg during S2/S3; no clean match
+  between direction jumps and IMF rotations at hourly resolution.
