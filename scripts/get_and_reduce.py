@@ -42,7 +42,9 @@ def main():
     if not todo:
         return
     if not a.yes:
-        run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", *todo, "--dry-run"])
+        print("checking sizes (reads the remote zip index)...", flush=True)
+        subprocess.run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", *todo, "--dry-run"],
+                       check=True, cwd=REPO, stdout=subprocess.DEVNULL)
         if input("Proceed? [y/N] ").strip().lower() != "y":
             return
     for h in todo:
