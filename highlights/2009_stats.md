@@ -151,3 +151,14 @@ o0232a (2014-01-07, 90 blocks): monitor excess flat across energy steps (10-15% 
 sector (some extra in sectors 3-4), no H excess. Compare a typical flow-tilt event (o0389a): excess peaks at step 4
 (31%) and is ~1% at steps 7-8, sector-concentrated. Energy-step independence means the particles bypass the ESA:
 penetrating MeV protons. GOES confirmation pending.
+
+## IBEX-Hi, 2009 (hi_analysis.py)
+47 arcs, 38,832 blocks of ~692 s (48 spins), 6 steps. Hi events are mostly "noise-like" by the Q-ABC share,
+so class labels do not carry over from Lo; tests below use all events.
+- Event share of blocks: solar wind 9.9%, magnetosheath 33%, magnetosphere 29% (sheath = known sunshade background).
+- Far upstream (> 10 RE beyond shock): event share rises with flux (0.6% at < 1e8 to 17% at > 5e8) but shows
+  NO consistent flow-tilt dependence, and the peak sector is not the flow-tilt sector (14% same, chance 17%).
+  => Hi has a flux-related upstream background, but not Lo's tilt-organized scattering.
+Ribbon check (quiet far-upstream blocks, steps 3-4, Q-ABC): ribbon contrast 1.61 (0.079 vs 0.049 /s).
+Off-ribbon rate flat with flux (0.051 -> 0.046) and tilt; contrast 1.48-1.90 with no trend in flux, 1.29-1.74 in
+tilt (lowest at > 10 deg, small sample). => No sign that this background inflates ribbon fluxes in 2009 quiet data.
