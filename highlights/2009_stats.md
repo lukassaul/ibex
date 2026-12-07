@@ -126,3 +126,9 @@ Event probability rises with the tilt alpha of the flow from the spin axis at FI
 => Far-upstream events are solar-wind ions reaching Lo (most likely scattering/neutralizing off spacecraft or
 collimator surfaces on the side facing the off-axis flow), controlled by flux x flow tilt: an instrumental
 background. Magnetosheath flow is strongly deflected off-axis, which would explain why sheath events look alike.
+
+## Does the flux x tilt background leak into quiet-time data? (the data that maps are built from)
+Quiet far-upstream blocks (49,420; not in events, total rate < 1.1x orbit baseline). Golden-triple H rate does NOT
+rise with solar-wind flux (steps 1-3: 44 -> 32 e-3/s from lowest to highest flux; steps 7-8: 23 -> 12) and shows no
+consistent trend with flow tilt. => A quiet-interval selection like the team's appears to remove this background;
+no leakage seen at this level. (The slight decrease with flux is unexplained; possibly a selection effect.)
