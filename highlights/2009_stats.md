@@ -66,3 +66,11 @@ Non-Earth events (307): 74% look at high ecliptic latitude (|lat|>45); IBEX on n
 LOS crosses the tail region in 53%, upstream region in 20%; closest approach to Earth 30-42 RE.
 Candidates: tail lobes / plasma mantle / high-latitude magnetosheath; ~60 dayside events through
 the upstream region. Still needed: baseline geometry from non-event times (selection effect).
+
+## Event characteristics (828 particle-like events beyond 25 RE; event_character.png)
+- Amplitude (peak/baseline - 1): power-law tail, MLE index ~1.97 above A~1; durations index ~1.71.
+- Profiles roughly symmetric (median rise 0.8 h, decay 0.6 h); dayside events rise faster (0.4 h).
+- H excess U-shaped in energy; high-latitude group hardest (35% of H excess at 1.8 keV),
+  tail and dayside groups softer. O excess concentrated at low energy in all groups, O/H ~0.03.
+- Coincidence quality: event H golden fraction 0.63-0.70; event O only 0.25-0.34 (below quiet-time
+  O, ~0.43 in 2009-10) -> much of the "O" excess is double-coincidence events, possibly not real O.
