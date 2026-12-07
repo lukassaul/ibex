@@ -116,3 +116,13 @@ look direction is most perpendicular to B. Far-upstream events (1519 blocks, 5-m
 peak sector median 56 deg from B vs 57 deg for other sectors; peak = most-perpendicular sector in 16% (chance 17%).
 => No sign of B-organized directions. The simple pickup-ion cycloid picture is not supported (caveats: OMNI B is
 propagated from L1, sectors are 60 deg wide).
+
+## Spacecraft-frame test (scframe.py): solar-wind flow direction vs spin axis
+Spin axis per block from the normal of Lo's scan circle; flow direction from OMNI V (GSE).
+Far-upstream event blocks (1519): the peak sector is the sector toward which the flow's off-axis component
+points in 43% of blocks (chance 17%), same or adjacent sector 79% (chance 50%).
+Event probability rises with the tilt alpha of the flow from the spin axis at FIXED flux, e.g. flux 2-4e8:
+0.6% (alpha < 3 deg) -> 6.1% (alpha > 10 deg); flux > 4e8: 3.8% -> 38%.
+=> Far-upstream events are solar-wind ions reaching Lo (most likely scattering/neutralizing off spacecraft or
+collimator surfaces on the side facing the off-axis flow), controlled by flux x flow tilt: an instrumental
+background. Magnetosheath flow is strongly deflected off-axis, which would explain why sheath events look alike.
