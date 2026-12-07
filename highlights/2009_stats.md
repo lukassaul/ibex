@@ -187,3 +187,9 @@ season's baseline (Earth lon 100-150):
 The two methods differ in scale (different peak selection), so cross-method comparisons are only indicative.
 2016 sits above 2013-2015 at similar longitude (tentative early return). Needed: direct-event results for 2013-2015
 (same method) and 2017-2019.
+Update with 2017A and 2018A direct events (isn_h_return.png): step-1/step-2 rise interpolated to Earth lon 170 deg
+(log-linear fit to arcs at 158-176 deg, Poisson errors only): 2009 2.23+-0.03, 2010 2.68+-0.05, 2016 1.16+-0.03,
+2017 1.86+-0.05, 2018 1.63+-0.04. Histogram-method values for 2013-2015 are ~1.0 at similar longitudes.
+=> Interstellar H returns at 1 AU from 2016, reaching ~60-70% of the 2009-2010 rise by 2017-2018.
+Still needed: 2019A (solar minimum) and direct-event baselines for 2013-2015; systematic errors from the 3-4 arcs per
+season in the late window are not yet included.
