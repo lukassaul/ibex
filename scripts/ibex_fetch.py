@@ -40,6 +40,8 @@ BASE = "https://spdf.gsfc.nasa.gov/pub/data/ibex/"
 # Lo events + histograms + what's needed to put them on the sky / in context
 LO_SET = ["*.lode-*", "*.lohb-*", "*.ibex_state_GSE.txt", "*.attdba", "*.attd2a",
           "*.star-spin-nep.txt", "*/README.pdf", "*/inertial_pointing"]
+HI_SET = ["*.hide-*", "*.hihb-*", "*.ibex_state_GSE.txt", "*.attdba", "*.attd2a",
+          "*.star-spin-nep.txt", "*/README.pdf", "*/inertial_pointing"]
 RAW_ZIP = BASE + "raw_data_releases/ibex_raw-data-release_20220519-yr01-11_v01.zip"
 
 
@@ -124,6 +126,8 @@ def raw_get(args):
         include = list(args.include or [])
         if args.lo:
             include += LO_SET
+        if getattr(args, "hi", False):
+            include += HI_SET
         years = set(args.years or [])
         members = [i for i in z.infolist()
                    if not i.is_dir()
@@ -199,6 +203,7 @@ def main():
     g = sp.add_parser("raw-get")
     g.add_argument("--include", nargs="*", help="glob patterns on member path, e.g. '*lode*'")
     g.add_argument("--lo", action="store_true", help="IBEX-Lo files + state/attitude/star sensor")
+    g.add_argument("--hi", action="store_true", help="IBEX-Hi files + state/attitude/star sensor")
     g.add_argument("--years", nargs="*", help="half-year folders, e.g. 2009A 2009B")
     g.add_argument("--orbits", help="orbit range, e.g. 11-60 (filename heuristic)")
     g.add_argument("--dest", default="data/raw")

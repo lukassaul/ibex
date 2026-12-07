@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download IBEX-Lo raw data half-year by half-year and reduce each to data/reduced/lo_<half>.npz.
+"""Download IBEX-Lo (default) or IBEX-Hi (--hi) raw data half-year by half-year and reduce each to data/reduced/<lo|hi>_<half>.npz.
 
   python3 scripts/get_and_reduce.py --sample          # 2011A 2013A 2015A 2017A 2019A
   python3 scripts/get_and_reduce.py 2011A 2011B        # specific half-years
@@ -33,17 +33,19 @@ def main():
     ap.add_argument("--clean", action="store_true", help="delete raw files of a half-year after reducing it")
     ap.add_argument("--redo", action="store_true")
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--hi", action="store_true", help="process IBEX-Hi instead of Lo (-> hi_<half>.npz)")
     a = ap.parse_args()
     halves = a.halves or (ALL if a.all else SAMPLE if a.sample else [])
+    sensor = "hi" if a.hi else "lo"
     if not halves:
         ap.error("give half-years, --sample or --all")
-    todo = [h for h in halves if a.redo or not os.path.exists(os.path.join(OUT, f"lo_{h}.npz"))]
+    todo = [h for h in halves if a.redo or not os.path.exists(os.path.join(OUT, f"{sensor}_{h}.npz"))]
     print("to process:", " ".join(todo) or "(nothing)")
     if not todo:
         return
     if not a.yes:
         print("checking sizes (reads the remote zip index)...", flush=True)
-        subprocess.run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", *todo, "--dry-run"],
+        subprocess.run([sys.executable, "scripts/ibex_fetch.py", "raw-get", f"--{sensor}", "--years", *todo, "--dry-run"],
                        check=True, cwd=REPO, stdout=subprocess.DEVNULL)
         if input("Proceed? [y/N] ").strip().lower() != "y":
             return
@@ -52,7 +54,7 @@ def main():
         print(f"\n=== {h} ===", flush=True)
         for attempt in range(3):
             try:
-                run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", h, "--dest", "data/raw"])
+                run([sys.executable, "scripts/ibex_fetch.py", "raw-get", f"--{sensor}", "--years", h, "--dest", "data/raw"])
                 break
             except subprocess.CalledProcessError:
                 if attempt == 2:
@@ -63,8 +65,8 @@ def main():
                 time.sleep(60)
         if h in failed:
             continue
-        run([sys.executable, "scripts/reduce_lo.py", h, "--root", ROOT, "--out", OUT])
-        npz = os.path.join(OUT, f"lo_{h}.npz")
+        run([sys.executable, f"scripts/reduce_{sensor}.py", h, "--root", ROOT, "--out", OUT])
+        npz = os.path.join(OUT, f"{sensor}_{h}.npz")
         if a.clean and os.path.exists(npz) and os.path.getsize(npz) > 0:
             d = os.path.join(ROOT, h)
             if os.path.isdir(d) and os.path.abspath(d).startswith(os.path.abspath(ROOT) + os.sep):
