@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import zipfile
@@ -43,6 +44,19 @@ RAW_ZIP = BASE + "raw_data_releases/ibex_raw-data-release_20220519-yr01-11_v01.z
 
 
 # ---------------------------------------------------------------- raw zip
+def _retry(fn, tries=8, wait=10):
+    """Retry on network errors (timeouts, resets) with growing waits: 10, 20, 40 s ... capped at 5 min."""
+    for k in range(tries):
+        try:
+            return fn()
+        except OSError as e:          # URLError, TimeoutError, ConnectionResetError are all OSError
+            if k == tries - 1:
+                raise
+            d = min(wait * 2 ** k, 300)
+            print(f"  network error ({e}); retry {k+1}/{tries-1} in {d}s", file=sys.stderr, flush=True)
+            time.sleep(d)
+
+
 class _HTTPRangeFile(io.RawIOBase):
     """Seekable read-only file over HTTP Range requests, so the stdlib zipfile
     module can read the zip index and individual members without downloading
@@ -51,7 +65,8 @@ class _HTTPRangeFile(io.RawIOBase):
     def __init__(self, url):
         self.url, self.pos = url, 0
         req = urllib.request.Request(url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=60) as r:
+        r = _retry(lambda: urllib.request.urlopen(req, timeout=60))
+        with r:
             self.size = int(r.headers["Content-Length"])
 
     def readable(self):
@@ -72,14 +87,10 @@ class _HTTPRangeFile(io.RawIOBase):
             return 0
         end = min(self.pos + len(b), self.size) - 1
         req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{end}"})
-        for attempt in range(5):
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    data = r.read()
-                break
-            except OSError:
-                if attempt == 4:
-                    raise
+        def get():
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        data = _retry(get)
         b[:len(data)] = data
         self.pos += len(data)
         return len(data)

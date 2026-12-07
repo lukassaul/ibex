@@ -9,7 +9,7 @@
 
 Already-reduced half-years are skipped unless --redo. Downloads are resumable.
 """
-import argparse, os, shutil, subprocess, sys
+import argparse, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -47,9 +47,22 @@ def main():
                        check=True, cwd=REPO, stdout=subprocess.DEVNULL)
         if input("Proceed? [y/N] ").strip().lower() != "y":
             return
+    failed = []
     for h in todo:
         print(f"\n=== {h} ===", flush=True)
-        run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", h, "--dest", "data/raw"])
+        for attempt in range(3):
+            try:
+                run([sys.executable, "scripts/ibex_fetch.py", "raw-get", "--lo", "--years", h, "--dest", "data/raw"])
+                break
+            except subprocess.CalledProcessError:
+                if attempt == 2:
+                    print(f"!! {h}: download failed 3 times, skipping; re-run later to resume", flush=True)
+                    failed.append(h)
+                    break
+                print(f"!! {h}: download failed, restarting in 60 s (resumes where it stopped)", flush=True)
+                time.sleep(60)
+        if h in failed:
+            continue
         run([sys.executable, "scripts/reduce_lo.py", h, "--root", ROOT, "--out", OUT])
         npz = os.path.join(OUT, f"lo_{h}.npz")
         if a.clean and os.path.exists(npz) and os.path.getsize(npz) > 0:
@@ -58,6 +71,8 @@ def main():
                 shutil.rmtree(d)
                 print(f"removed raw {d}")
     print("\ndone. reduced files:", ", ".join(sorted(os.listdir(OUT))))
+    if failed:
+        print("failed (re-run to resume):", " ".join(failed))
 
 
 if __name__ == "__main__":
