@@ -144,3 +144,10 @@ mechanism at lower flux than modelled. Exceptions show excess in ALL sectors wit
 particle events (X1.2 flare 2014-01-07; GLE 71 on 2012-05-17) -> penetrating radiation. Magnetosphere residuals:
 IBEX near perigee inside the magnetosphere (plasma sheet / inner tail), not covered by the model features.
 Next: GOES >10 MeV protons (added to fetch_omni.py) to flag SEP periods.
+
+## All-sector events = penetrating radiation signature (checked without GOES)
+o0232a (2014-01-07, 90 blocks): monitor excess flat across energy steps (10-15% each step), flat across sectors
+(16.2-17.2% each), classified-H excess ~4e-6 of monitor excess. o0166b (2012-05-17): flat across steps, broad in
+sector (some extra in sectors 3-4), no H excess. Compare a typical flow-tilt event (o0389a): excess peaks at step 4
+(31%) and is ~1% at steps 7-8, sector-concentrated. Energy-step independence means the particles bypass the ESA:
+penetrating MeV protons. GOES confirmation pending.
