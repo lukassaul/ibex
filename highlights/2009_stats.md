@@ -56,3 +56,13 @@ particle-like events stays 0.67-0.77. See mission_2009_2019.png.
 - Peak sector is the one pointing closest to Earth in 63% of events (chance 17%); within one sector
   in 92%. Typical angle from Earth 20-60 deg: Lo is looking past Earth at the near-Earth region
   (bow shock / magnetosheath / foreshock), not at Earth itself. Moon within 10 deg: 13 events.
+
+## Line-of-sight geometry (GSE-like: X to Sun, Z ecliptic north). CORRECTS the note above.
+Earth-sector events (521): IBEX on the night side (X<0) in 95%, IBEX X median -21 RE; LOS passes
+the Sun-Earth line at ~17-29 RE and crosses the tail region (X<-10, rho<25) in 87%. Only 3% look
+through the upstream/foreshock region. These are views ACROSS THE MAGNETOTAIL from the night-side
+flanks, not of the bow shock/foreshock.
+Non-Earth events (307): 74% look at high ecliptic latitude (|lat|>45); IBEX on night side in 70%;
+LOS crosses the tail region in 53%, upstream region in 20%; closest approach to Earth 30-42 RE.
+Candidates: tail lobes / plasma mantle / high-latitude magnetosheath; ~60 dayside events through
+the upstream region. Still needed: baseline geometry from non-event times (selection effect).

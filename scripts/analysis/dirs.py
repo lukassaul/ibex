@@ -56,3 +56,31 @@ for x in rows:
 dE=np.array(dE)
 print(f"peak sector == sector closest to Earth: {hit}/{tot} = {hit/tot:.2f} (chance 1/6 = 0.17)")
 print("extra angle of peak sector beyond closest-to-Earth sector: hist",np.histogram(dE,bins=[0,1,60,120,180])[0])
+
+# --- line-of-sight geometry in GSE-like frame (X to Sun, Z ecliptic north) ---
+out=[]
+for x in rows:
+    a=x['i0']; S=to_ecl(sun(t[a])); Zh=np.array([0,0,1.]); Xh=S-S@Zh*Zh; Xh/=np.linalg.norm(Xh); Yh=np.cross(Zh,Xh)
+    M=np.stack([Xh,Yh,Zh])
+    p=M@to_ecl(pos[a].astype(float))
+    V=moon.radec_to_vec(RA[a].astype(float),DEC[a].astype(float)).reshape(6,10,3).mean(1); V/=np.linalg.norm(V,axis=1,keepdims=True)
+    L=M@to_ecl(V[x['sector']])
+    E=-pos[a]/np.linalg.norm(pos[a]); close=int(np.argmin(np.rad2deg(np.arccos(np.clip(V@E,-1,1)))))
+    s=np.linspace(0,300,3001); P_=p[None,:]+s[:,None]*L[None,:]
+    rho=np.hypot(P_[:,1],P_[:,2]); r=np.linalg.norm(P_,axis=1)
+    k=np.argmin(r)                     # closest approach to Earth
+    # where does the LOS pass through the tail cylinder (X<-10, rho<25)?
+    tail=((P_[:,0]<-10)&(rho<25)).any()
+    up=((P_[:,0]>12)&(P_[:,0]<40)&(rho<40)).any()      # foreshock / upstream of bow shock
+    sheath=((r>10)&(r<25)&(P_[:,0]>-10)).any()          # dayside/flank magnetosheath shell
+    out.append(dict(earth_sector=(close==x['sector']),pX=p[0],pY=p[1],pZ=p[2],ca_r=r[k],ca_X=P_[k,0],tail=tail,up=up,sheath=sheath,lat=x['lat'],dur=x['dur'],R=x['R'],t=t[a],i0=a,sector=x['sector']))
+np.save('los.npy',out,allow_pickle=True)
+import collections
+for lab,sel in [("Earth-sector",True),("non-Earth",False)]:
+    O=[o for o in out if o['earth_sector']==sel]
+    g=lambda k: np.array([o[k] for o in O])
+    print(f"\n{lab}: n={len(O)}")
+    print("  IBEX X (sunward +): quartiles",np.round(np.percentile(g('pX'),[25,50,75]),0)," fraction IBEX on night side (X<0): %.2f"%(g('pX')<0).mean())
+    print("  LOS closest approach to Earth (RE): quartiles",np.round(np.percentile(g('ca_r'),[25,50,75]),0))
+    print("  LOS crosses tail (X<-10, rho<25): %.2f   upstream (12<X<40): %.2f   sheath shell: %.2f"%(g('tail').mean(),g('up').mean(),g('sheath').mean()))
+    print("  |ecl lat|>45: %.2f ; median duration %.1f h"%((abs(g('lat'))>45).mean(),np.median(g('dur'))/3600))
