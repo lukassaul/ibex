@@ -109,3 +109,10 @@ Event probability vs solar-wind flux nV rises ~1000x: 0.02% (< 1e8 cm^-2 s^-1) t
 (upstream_flux.png); similar for pressure, density, |B|; weak in speed.
 => Lo responds steeply to local ion flux; the magnetosheath events (dense, hot, deflected solar wind)
 are plausibly the same response, which would explain their similar characteristics.
+
+## Pickup-ion test (perpB.py): is the event direction perpendicular to the IMF?
+Pickup ions move in the plane perpendicular to B, so a pickup-ion source should put the excess in the sector whose
+look direction is most perpendicular to B. Far-upstream events (1519 blocks, 5-min OMNI B at each block):
+peak sector median 56 deg from B vs 57 deg for other sectors; peak = most-perpendicular sector in 16% (chance 17%).
+=> No sign of B-organized directions. The simple pickup-ion cycloid picture is not supported (caveats: OMNI B is
+propagated from L1, sectors are 60 deg wide).
