@@ -32,3 +32,12 @@ Events (>= 30 min, >= 5 of 8 steps): 1159 total; P 258 (2009: 168, 2010: 89), N 
 - Orbit-11-like events cluster in spin-frame direction: ~270 deg in Oct-Dec 2009, ~110-125 deg
   in May-Jun 2010. The spin frame is roughly Sun-referenced, so a source fixed in that frame
   tracks Sun/Earth geometry rather than the sky. NB 270 deg overlaps the ISN-flow phase range.
+
+## Moon check (scripts/moon.py, low-precision ephemeris, IBEX-centric)
+Moon within 10 deg of Lo's scan circle: 10.8% of all blocks; P events 17%, A 17%, N 9%.
+Clear lunar events (Moon in view AND event direction matches Moon's sector):
+- o0052 2009-11-08, 31 h: Moon 2.3 deg from scan circle, sector 4; event dir 268 deg (sector 4)
+- o0081 2010-06-17/18, ~15 h: Moon 1-8 deg, sector 1; event dir 78-90 deg (sector 1)
+Most orbit-11-like events are NOT lunar: orbit 11 itself (Moon >= 40 deg away), the Oct 2009
+cluster (o0050/o0051, 16-82 deg), May 2010 (o0079, ~67 deg), Dec 2009 (o0055, 57 deg).
+The lunar events are useful as a known-source calibration of the method.
