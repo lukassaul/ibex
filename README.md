@@ -25,5 +25,12 @@ python3 scripts/reduce_lo.py 2009A 2009B             # -> data/reduced/lo_<half>
 python3 scripts/find_events.py data/reduced/lo_*.npz > events.csv
 ```
 
+Later years, download + reduce in one go (resumable, skips half-years already reduced):
+
+```bash
+python3 scripts/get_and_reduce.py --sample            # 2011A 2013A 2015A 2017A 2019A
+python3 scripts/get_and_reduce.py --all --clean       # 2011A-2019B, delete raw after each
+```
+
 `find_events.py` flags blocks where the 60-deg monitor rate jumps and the
 golden-triple fraction rises (particle-like rather than noise-like).
