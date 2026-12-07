@@ -99,3 +99,13 @@ Solar-wind P events (188 with >= 80% of blocks in SW; orbit 11 is one, at GSE (3
 - Prefer quasi-perpendicular IMF: P probability rises from 1.0% (cone < 20 deg) to 3.2% (cone > 60 deg).
 - Orbit 11: OMNI gap during state S1; IMF By ~ +8 nT, cone 60-90 deg during S2/S3; no clean match
   between direction jumps and IMF rotations at hourly resolution.
+
+## Agent for far-upstream events (117 P events, >= 80% SW and > 10 RE beyond model shock)
+Superposed epoch vs 3000 random quiet upstream times (upstream_epoch.png): at onset the solar wind is
+compressed: pressure 3.6 vs 1.4 nPa, density 10.6 vs 4.6 cm^-3, |B| 8.6 vs 4.1 nT, more IMF rotation
+(28 vs 20 deg / 30 min), lower Mach number; T and V rise after onset; AE elevated, SYM-H dips after.
+Looks like stream-interaction (SIR/CIR) compressions or ICME sheaths.
+Event probability vs solar-wind flux nV rises ~1000x: 0.02% (< 1e8 cm^-2 s^-1) to 25% (> 8e8)
+(upstream_flux.png); similar for pressure, density, |B|; weak in speed.
+=> Lo responds steeply to local ion flux; the magnetosheath events (dense, hot, deflected solar wind)
+are plausibly the same response, which would explain their similar characteristics.
