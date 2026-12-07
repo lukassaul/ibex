@@ -74,3 +74,13 @@ the upstream region. Still needed: baseline geometry from non-event times (selec
   tail and dayside groups softer. O excess concentrated at low energy in all groups, O/H ~0.03.
 - Coincidence quality: event H golden fraction 0.63-0.70; event O only 0.25-0.34 (below quiet-time
   O, ~0.43 in 2009-10) -> much of the "O" excess is double-coincidence events, possibly not real O.
+
+## "Other" events (83): two recurring families (other_events.png)
+A) Apr-May 2016/2017, consecutive arcs (o0323a-o0328a, o0364a-o0368a): IBEX at GSE ~(-20..-35, -12..-22, +14..+17),
+   night-side dawn flank, north of ecliptic; 27-37 h; up to 13x baseline. H (low and high energy) jumps ~100x
+   abruptly and stays up for ~2 days; golden excess at 60-180 deg spin angle plus brief all-sector spikes.
+B) Oct-Dec most years (o0054/55, o0191b, o0269b, o0307b, o0348b, o0384b-o0387b, o0426b/427b): IBEX near the
+   dusk terminator, GSE ~(-5..0, +23..+43, small), looking 10-20 deg past Earth (LOS within 5-10 RE of Earth).
+Caution: the abrupt, step-like onsets suggest IBEX itself crossing into/out of a boundary region (magnetosheath /
+tail flank / boundary layer), i.e. a LOCAL environment, not remote ENAs. R > 25 RE does not guarantee IBEX is in
+the solar wind on the flanks. Needed: magnetopause + bow shock model to classify IBEX's own location.
