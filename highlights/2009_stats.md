@@ -41,3 +41,10 @@ Clear lunar events (Moon in view AND event direction matches Moon's sector):
 Most orbit-11-like events are NOT lunar: orbit 11 itself (Moon >= 40 deg away), the Oct 2009
 cluster (o0050/o0051, 16-82 deg), May 2010 (o0079, ~67 deg), Dec 2009 (o0055, 57 deg).
 The lunar events are useful as a known-source calibration of the method.
+
+## Whole mission 2009-2019 (nominal 8-step arcs only; 188 special-mode arcs skipped)
+Same event criteria. Particle-like upstream events per 100 h upstream: 1.2-1.3 (2009-2011),
+1.5-2.2 (2012-2019). They did not disappear; raw counts fall late in the mission because fewer
+arcs run in nominal mode. July 2012 change: quiet monitor rate drops ~25%, quiet golden
+fraction rises 0.12 -> 0.15. Quiet H golden fraction declines steadily 0.53 -> 0.34; H during
+particle-like events stays 0.67-0.77. See mission_2009_2019.png.
