@@ -162,3 +162,15 @@ so class labels do not carry over from Lo; tests below use all events.
 Ribbon check (quiet far-upstream blocks, steps 3-4, Q-ABC): ribbon contrast 1.61 (0.079 vs 0.049 /s).
 Off-ribbon rate flat with flux (0.051 -> 0.046) and tilt; contrast 1.48-1.90 with no trend in flux, 1.29-1.74 in
 tilt (lowest at > 10 deg, small sample). => No sign that this background inflates ribbon fluxes in 2009 quiet data.
+
+## Interstellar-flow peak in the Lo maps (scripts/maps/isn_fits.py)
+Ram, quiet solar-wind blocks, 2009-2019; 2-D Gaussian + flat background on a 2-deg sampling grid around the peak
+(ecliptic lon ~224, lat ~+4). Mission fits have chi2/dof 10-90, so uncertainties come from per-year fits.
+H centres (per-year mean +- s.e.m.): step 1 223.2+-1.0, step 2 222.5+-1.1, step 3 223.8+-1.6, step 4 225.1+-1.1 deg lon;
+lat +3.9..+4.2. Paired per-year differences (2009-2015): step 4 - step 2 = +2.6 +- 0.3 deg (positive every year, 1.9-4.1);
+step 4 - step 1 = +2.0 +- 0.2 deg. Longitude width shrinks with step (13.7 -> 12.0 deg); step 4 - step 2 width = -1.2 +- 0.4,
+larger in 2009-2011 (about -2.2) than 2012-2015 (about -0.4).
+Reading: steps 1-2 include a broader component offset to lower longitude, plausibly interstellar H (strongest at solar
+minimum); steps 3-4 are dominated by He sputtering products.
+O: steps 1-3 track H (sputtered O); steps 5-7 show a weaker, narrower peak (lon width 6-7 deg, centres 217-229 +- 2-5)
+consistent with direct interstellar O.
