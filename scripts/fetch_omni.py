@@ -7,7 +7,7 @@ and pack it into one file for the IBEX analysis. No account needed.
 
 Columns kept (hroformat.txt numbering): IMF |B|, Bx, By/Bz GSE, By/Bz GSM; flow speed, Vx/Vy/Vz GSE;
 density, temperature, flow pressure, E field, beta, Alfven Mach, magnetosonic Mach; bow-shock-nose
-position (GSE); AE, AL, AU, SYM-H, ASY-H. Fill values (all-9 fields) become NaN.
+position (GSE); AE, AL, AU, SYM-H, ASY-H; GOES >10/>30/>60 MeV proton flux. Fill values (all-9 fields) become NaN.
 Time is stored as IBEX MET (GPS seconds since 1980-01-06) so it lines up with the Lo blocks.
 The packed file is a few tens of MB; the raw .asc files (~30 MB/yr) can be deleted afterwards.
 """
@@ -21,7 +21,8 @@ OUT = os.path.join(os.path.dirname(HERE), "data", "omni")
 COLS = {14: "B", 15: "Bx", 16: "By_gse", 17: "Bz_gse", 18: "By_gsm", 19: "Bz_gsm",
         22: "V", 23: "Vx", 24: "Vy", 25: "Vz", 26: "N", 27: "T", 28: "P", 29: "E",
         30: "beta", 31: "MA", 35: "bsn_x", 36: "bsn_y", 37: "bsn_z",
-        38: "AE", 39: "AL", 40: "AU", 42: "SYMH", 44: "ASYH", 46: "Mms"}
+        38: "AE", 39: "AL", 40: "AU", 42: "SYMH", 44: "ASYH", 46: "Mms",
+        47: "pflux10", 48: "pflux30", 49: "pflux60"}   # GOES proton flux >10, >30, >60 MeV (1/cm2/s/sr)
 GPS0 = dt.datetime(1980, 1, 6)
 LEAPS = [(dt.datetime(2006, 1, 1), 14), (dt.datetime(2009, 1, 1), 15), (dt.datetime(2012, 7, 1), 16),
          (dt.datetime(2015, 7, 1), 17), (dt.datetime(2017, 1, 1), 18)]   # GPS - UTC
@@ -77,7 +78,7 @@ def parse(path):
     with open(path) as f:
         for line in f:
             w = line.split()
-            if len(w) < 46:
+            if len(w) < 49:
                 continue
             y, doy, hh, mm = int(w[0]), int(w[1]), int(w[2]), int(w[3])
             d = dt.datetime(y, 1, 1) + dt.timedelta(days=doy - 1, hours=hh, minutes=mm + 2.5)  # mid-interval

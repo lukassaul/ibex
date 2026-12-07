@@ -132,3 +132,15 @@ Quiet far-upstream blocks (49,420; not in events, total rate < 1.1x orbit baseli
 rise with solar-wind flux (steps 1-3: 44 -> 32 e-3/s from lowest to highest flux; steps 7-8: 23 -> 12) and shows no
 consistent trend with flow tilt. => A quiet-interval selection like the team's appears to remove this background;
 no leakage seen at this level. (The slight decrease with flux is unexplained; possibly a selection effect.)
+
+## Background model and residuals (fit.py, residual.py)
+Gradient-boosted classifier for "block is in a particle-like event" from: IBEX region, bow-shock margin, r/r_mp,
+log solar-wind flux, flow tilt, log Pdyn, |B|, date. 5-fold cross-validation by arc: AUC 0.91, well calibrated.
+Most important: bow-shock margin, date (instrument/operations), r/r_mp.
+Of 1155 P events, 84 (>= 1 h) have mean model probability < 5% ("unexplained"): 37 solar wind, 35 magnetosphere,
+12 sheath. Solar-wind residuals mostly still peak in the flow-tilt sector (19 same, 14 adjacent of 37) = same
+mechanism at lower flux than modelled. Exceptions show excess in ALL sectors with sharp onsets, e.g.
+2014-01-07 20:08 (o0232a, X=+41 RE) and 2012-05-17 06:40 (o0166b): both coincide with major solar energetic
+particle events (X1.2 flare 2014-01-07; GLE 71 on 2012-05-17) -> penetrating radiation. Magnetosphere residuals:
+IBEX near perigee inside the magnetosphere (plasma sheet / inner tail), not covered by the model features.
+Next: GOES >10 MeV protons (added to fetch_omni.py) to flag SEP periods.
