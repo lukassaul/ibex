@@ -9,6 +9,10 @@
   flow vector (lon 255.7, lat 5.04, V 26.6 km/s, T 7350 K) the modelled peak is at Earth lon 132, look direction
   (222.0, +4.0); observed in our maps (224.4, +4.1).
 
+- `instrument.he_response(esa, speed, pac_kv)`: relative in-flight He response, Swaczyna et al. 2023 (ApJS 266, 2),
+  Table 1 / Eq. 9, PAC 16 kV (2009-2012) and 7 kV (2013-2020). Reproduces max 1 at E_ESA/E_atom ~0.35.
+  Note: ESA 2 is NOT flat across the He speed range (0.98 at 60 km/s -> 0.75 at 80 km/s at 7 kV).
+
 Next: real per-arc spin axes and bin look directions, per-bin exposure, Sokol et al. (2015) collimator transmission,
 Swaczyna et al. (2023) relative energy response, single-season (2014) fit, then the joint season-shift fit with
 injection-recovery error bars.
