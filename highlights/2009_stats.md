@@ -193,3 +193,5 @@ Update with 2017A and 2018A direct events (isn_h_return.png): step-1/step-2 rise
 => Interstellar H returns at 1 AU from 2016, reaching ~60-70% of the 2009-2010 rise by 2017-2018.
 Still needed: 2019A (solar minimum) and direct-event baselines for 2013-2015; systematic errors from the 3-4 arcs per
 season in the late window are not yet included.
+2019 added: rise at 170 deg = 2.09 +- 0.04 (4 arcs), close to 2009 (2.23). Sequence: 2.23, 2.68 (2009-10) -> ~1.0 (2013-15,
+histograms) -> 1.16 (2016) -> 1.86 (2017) -> 1.63 (2018) -> 2.09 (2019).
