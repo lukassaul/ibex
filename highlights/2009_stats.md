@@ -195,3 +195,6 @@ Still needed: 2019A (solar minimum) and direct-event baselines for 2013-2015; sy
 season in the late window are not yet included.
 2019 added: rise at 170 deg = 2.09 +- 0.04 (4 arcs), close to 2009 (2.23). Sequence: 2.23, 2.68 (2009-10) -> ~1.0 (2013-15,
 histograms) -> 1.16 (2016) -> 1.86 (2017) -> 1.63 (2018) -> 2.09 (2019).
+2013-2015 now from direct events too (isn_arcs_2013_2015.csv via isn_arc_extract.py): rise at 170 deg = 1.07+-0.02,
+1.03+-0.02, 1.02+-0.04. Full same-method series: 2009 2.23, 2010 2.68, 2013 1.07, 2014 1.03, 2015 1.02, 2016 1.16,
+2017 1.86, 2018 1.63, 2019 2.09 (Poisson errors 0.02-0.05). Interstellar H: present at minimum, gone 2013-2015, back by 2017-2019.
